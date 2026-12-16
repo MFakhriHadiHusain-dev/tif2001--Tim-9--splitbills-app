@@ -6,7 +6,7 @@ const dateRegex = /^\d{4}-\d{2}-\d{2}$/;
 
 const positiveInt = (label) =>
   z.coerce
-    .number({ invalid_type_error: `${label} harus berupa angka` })
+    .number({ error: `${label} harus berupa angka` })
     .int(`${label} harus bilangan bulat`)
     .positive(`${label} harus lebih dari 0`);
 
