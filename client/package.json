@@ -1,8 +1,22 @@
 {
+  "name": "splitbills-client",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "lint": "eslint .",
+    "format:check": "prettier --check \"app/**/*.{ts,tsx}\"",
+    "format": "prettier --write \"app/**/*.{ts,tsx}\"",
+    "test": "vitest run"
+  },
   "dependencies": {
     "lucide-react": "^1.57.0"
   },
   "devDependencies": {
-    "@types/react": "^19.3.0"
+    "@types/react": "^19.3.0",
+    "eslint": "^9.5.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "prettier": "^3.3.2",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^2.0.5"
   }
 }
