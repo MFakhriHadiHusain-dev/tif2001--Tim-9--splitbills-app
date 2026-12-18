@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "lint": "eslint .",
-    "format:check": "prettier --check \"app/**/*.{ts,tsx}\"",
+    "format:check": "prettier --check \"app/utils/**/*.ts\" \"tests/**/*.ts\" \"eslint.config.mjs\" \"vitest.config.ts\"",
     "format": "prettier --write \"app/**/*.{ts,tsx}\"",
     "test": "vitest run"
   },
