@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { validateEmail, validatePassword } from "../../utils/validation";
+import { validateEmail } from "../../utils/validation";
 import { Lock, Mail, AlertCircle, ArrowRight, Link } from "lucide-react";
 
 export default function LoginPage() {

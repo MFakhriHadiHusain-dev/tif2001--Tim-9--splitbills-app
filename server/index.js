@@ -15,4 +15,5 @@ function calculateSplitBill(totalAmount, totalPeople) {
 
 // Contoh penggunaan fungsi
 const result = calculateSplitBill(150000, 3);
+// eslint-disable-next-line no-console
 console.log("Hasil pembagian:", result);
