@@ -1,12 +1,14 @@
 name: SplitBills CI
 
 on:
+  workflow_dispatch:
   pull_request:
     branches:
       - main
   push:
     branches:
       - main
+      - feat/t4-ci-quality-gate
 
 permissions:
   contents: read
