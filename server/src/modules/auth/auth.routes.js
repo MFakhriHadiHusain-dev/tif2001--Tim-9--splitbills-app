@@ -5,6 +5,7 @@ const rateLimit = require('express-rate-limit');
 const authController = require('./auth.controller');
 const verifyToken = require('../../middlewares/verifyToken');
 const validate = require('../../middlewares/validate');
+const requireRole = require('../../middlewares/requireRole');
 const { registerSchema, loginSchema } = require('./auth.validation');
 
 const router = Router();
@@ -20,5 +21,9 @@ const loginLimiter = rateLimit({
 router.post('/register', validate(registerSchema), authController.register);
 router.post('/login', loginLimiter, validate(loginSchema), authController.login);
 router.get('/me', verifyToken, authController.getMe);
+
+router.get('/admin-check', verifyToken, requireRole('admin'), (req, res) => {
+  res.json({ success: true, message: 'Akses admin diterima' });
+});
 
 module.exports = router;
