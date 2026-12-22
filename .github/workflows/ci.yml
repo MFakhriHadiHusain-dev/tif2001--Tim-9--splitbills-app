@@ -8,13 +8,18 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout Repository
-      uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v5
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '18'
+      - name: Setup Node.js
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
 
-    - name: Install Dependencies
-      run: npm install
+      - name: Install Server Dependencies
+        working-directory: server
+        run: npm install
+
+      - name: Install Client Dependencies
+        working-directory: client
+        run: npm install
