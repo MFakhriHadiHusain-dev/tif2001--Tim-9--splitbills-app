@@ -1,5 +1,5 @@
-import test from 'node:test';
 import assert from 'node:assert/strict';
+import test from 'node:test';
 import { validateEmail, validatePassword } from '../app/utils/validation.ts';
 
 test('email valid dengan format standar', () => {
