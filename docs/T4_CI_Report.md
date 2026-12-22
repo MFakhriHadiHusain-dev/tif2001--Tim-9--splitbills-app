@@ -8,26 +8,27 @@
 
 ## Implementasi
 1. Memformat ulang `client/app/utils/validation.ts` dan `client/tests/validation.test.mjs`.
-2. Menyiapkan enam unit test Client untuk validasi email dan password.
-3. Workflow `.github/workflows/ci.yml` memiliki dua job terpisah:
-   - Client: instalasi dependensi, pemeriksaan Prettier, dan unit test.
+2. Menambahkan enam skenario unit test Client untuk validasi email dan password.
+3. Menyiapkan workflow `.github/workflows/ci.yml` dengan dua job terpisah:
+   - Client: instalasi dependensi, pemeriksaan format Prettier, dan unit test.
    - Server: instalasi dependensi, ESLint, dan unit/integration test.
-4. Memindahkan pengujian split bill Server ke `server/tests/split.test.js` agar sesuai dengan pola pencarian Jest dan konfigurasi ESLint.
-5. Menambahkan blok kurung kurawal pada kondisi `if` di unit test Server agar sesuai aturan ESLint.
+4. Menempatkan pengujian split bill Server di `server/tests/split.test.js` dan menyesuaikannya dengan aturan ESLint.
+5. Menambahkan pemicu workflow untuk pull request ke `main`, push ke `main`/branch tugas, dan pemicu manual.
 
 ## Hasil pemeriksaan CI
-Pada run sebelumnya (21 Desember 2026), kedua job gagal:
-- Client: pemeriksaan Prettier menemukan format yang belum sesuai pada dua file Client; unit test belum dijalankan karena langkah format gagal.
-- Server: ESLint menemukan masalah pada file pengujian Server yang saat itu berada di lokasi yang tidak sesuai; unit test Server belum dijalankan karena langkah lint gagal.
+Run GitHub Actions #38 pada commit `acaa6893ad8eff5714d8cc0ea200f644493d11c0` (22 Desember 2026) berstatus **Success**.
+- **Client - lint and unit tests:** Success.
+- **Server - lint and unit/integration tests:** Success.
 
-Perbaikan telah dikomit ke branch `feat/t4-ci-quality-gate`. Status CI setelah perbaikan harus dikonfirmasi dari run terbaru pada tab Actions/PR #26. Jangan menyatakan CI lulus sebelum kedua job menunjukkan status **Success**.
+Dengan demikian, pemeriksaan format Client, unit test Client, ESLint Server, dan unit/integration test Server berhasil pada commit tersebut.
 
-## Branch protection
-Pengaturan branch protection untuk `main` belum dapat diverifikasi atau diubah melalui koneksi GitHub yang digunakan karena akses API branch protection ditolak (HTTP 403). Pemilik/admin repository perlu membuka **Settings → Branches → Add branch protection rule**, memilih pola `main`, lalu mengaktifkan:
-- Require a pull request before merging.
-- Require status checks to pass before merging.
-- Memilih status checks `Client - lint and unit tests` dan `Server - lint and unit/integration tests`.
-- (Opsional sesuai kebijakan tim) Require approvals before merging.
+## Perlindungan branch main
+Repository memiliki ruleset aktif bernama `protect-main-1` yang menargetkan `refs/heads/main`. Ruleset tersebut mewajibkan pull request dan satu approval, tetapi pemeriksaan terbaru menunjukkan belum ada aturan required status checks di dalam ruleset.
+Koneksi GitHub yang tersedia tidak memberikan izin untuk mengubah ruleset/branch protection. Pemilik repository perlu mengedit ruleset tersebut melalui **Settings → Rules → Rulesets → protect-main-1**, lalu menambahkan aturan **Require status checks to pass** dan memilih:
+- `Client - lint and unit tests`
+- `Server - lint and unit/integration tests`
+
+Setelah disimpan, verifikasi bahwa kedua pemeriksaan tercantum sebagai required checks pada ruleset `main`.
 
 ## Kesimpulan
-Struktur pemeriksaan otomatis Client dan Server telah disiapkan, dua file format Client telah diperbarui, dan file unit test Server telah ditempatkan pada direktori yang dikenali konfigurasi pengujian. Status akhir CI dan aktivasi branch protection tetap perlu diverifikasi pada GitHub sebelum PR digabungkan.
+Implementasi CI untuk Client dan Server telah berhasil dijalankan pada commit yang tercantum di atas. Ruleset perlindungan `main` sudah aktif untuk mewajibkan pull request dan approval, tetapi required status checks masih perlu ditambahkan oleh pemilik/admin repository. Jangan menganggap quality gate sudah lengkap sebelum kedua check diwajibkan pada ruleset.
