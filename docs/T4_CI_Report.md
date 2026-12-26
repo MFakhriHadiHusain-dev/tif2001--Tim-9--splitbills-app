@@ -15,14 +15,12 @@
 4. Menempatkan pengujian split bill Server di `server/tests/split.test.js` dan menyesuaikannya dengan aturan ESLint.
 5. Workflow berjalan pada pull request ke `main`, push ke `main`/branch tugas, dan pemicu manual.
 
-## Hasil pemeriksaan CI
-GitHub Actions **Run #41** pada commit `3018a7610e34e35eda1e6f383c19f68e50133e4a` (22 Desember 2026) berstatus **Success**:
-- **Client - lint and unit tests:** Success.
-- **Server - lint and unit/integration tests:** Success.
+## Hasil pemeriksaan CI terbaru
+GitHub Actions **Run #46** pada commit `7f3566d4052f71b8493346cf68ef71ed7e0844ce` (26 Desember 2026) berstatus **Success**:
+- **Client - lint and unit tests:** Success. Langkah Prettier dan unit test selesai berhasil.
+- **Server - lint and unit/integration tests:** Success. Langkah ESLint dan unit/integration test selesai berhasil.
 
-[Detail Run #41](https://github.com/MFakhriHadiHusain-dev/tif2001--Tim-9--splitbills-app/actions/runs/51024861052).
-
-Dengan demikian, pemeriksaan format Client, unit test Client, ESLint Server, serta unit/integration test Server berhasil pada commit PR #26 tersebut.
+[Detail Run #46](https://github.com/MFakhriHadiHusain-dev/tif2001--Tim-9--splitbills-app/actions/runs/51905456292).
 
 ## Perlindungan branch main
 Ruleset aktif `protect-main-1` menargetkan `refs/heads/main` dan memiliki aturan:
@@ -35,7 +33,10 @@ Ruleset aktif `protect-main-1` menargetkan `refs/heads/main` dan memiliki aturan
 Dengan konfigurasi tersebut, kedua pemeriksaan CI telah menjadi syarat sebelum perubahan dapat digabungkan ke `main`.
 
 ## Status Pull Request #26
-PR #26 berjudul **T4: Automasi Unit Testing & GitHub Actions CI**, dari branch `feat/t4-ci-quality-gate` ke `main`. Saat pemeriksaan laporan ini disusun, PR masih berstatus **Open** dan belum di-merge. Kedua job CI pada head commit PR berstatus berhasil. PR masih memerlukan proses review/approval sesuai ruleset.
+PR #26 berjudul **T4: Automasi Unit Testing & GitHub Actions CI**, dari branch `feat/t4-ci-quality-gate` ke `main`. Saat pemeriksaan laporan ini disusun, PR masih berstatus **Open** dan belum di-merge. Kedua job CI pada head commit terbaru berhasil. PR masih memerlukan proses review/approval sesuai ruleset.
+
+## Referensi
+Daftar referensi L11 tersedia pada [docs/REFERENSI_L11.md](https://github.com/MFakhriHadiHusain-dev/tif2001--Tim-9--splitbills-app/blob/feat/t4-ci-quality-gate/docs/REFERENSI_L11.md).
 
 ## Kesimpulan
-Pemeriksaan otomatis Client dan Server berhasil dijalankan pada PR #26. Perlindungan branch `main` juga telah mewajibkan kedua status check, disertai pull request dan minimal satu approval. PR #26 tetap menunggu proses review sebelum dapat digabungkan.
+Implementasi CI untuk Client dan Server telah berhasil dijalankan pada head commit terbaru PR #26. Ruleset perlindungan `main` juga telah mewajibkan kedua status check, pull request, dan minimal satu approval. PR #26 tetap menunggu proses review sebelum dapat digabungkan.
