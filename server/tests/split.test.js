@@ -1,6 +1,9 @@
 // Contoh unit test logika bisnis split bill
 function calculateSplit(total, people) {
-  if (people <= 0) return 0;
+  if (people <= 0) {
+    return 0;
+  }
+
   return total / people;
 }
 
