@@ -9,26 +9,33 @@
 ## Implementasi
 1. Memformat ulang `client/app/utils/validation.ts` dan `client/tests/validation.test.mjs`.
 2. Menambahkan enam skenario unit test Client untuk validasi email dan password.
-3. Menyiapkan workflow `.github/workflows/ci.yml` dengan dua job terpisah:
+3. Menyiapkan workflow `.github/workflows/ci.yml` dengan dua job:
    - Client: instalasi dependensi, pemeriksaan format Prettier, dan unit test.
    - Server: instalasi dependensi, ESLint, dan unit/integration test.
 4. Menempatkan pengujian split bill Server di `server/tests/split.test.js` dan menyesuaikannya dengan aturan ESLint.
-5. Menambahkan pemicu workflow untuk pull request ke `main`, push ke `main`/branch tugas, dan pemicu manual.
+5. Workflow berjalan pada pull request ke `main`, push ke `main`/branch tugas, dan pemicu manual.
 
 ## Hasil pemeriksaan CI
-Run GitHub Actions #38 pada commit `acaa6893ad8eff5714d8cc0ea200f644493d11c0` (22 Desember 2026) berstatus **Success**.
+GitHub Actions **Run #41** pada commit `3018a7610e34e35eda1e6f383c19f68e50133e4a` (22 Desember 2026) berstatus **Success**:
 - **Client - lint and unit tests:** Success.
 - **Server - lint and unit/integration tests:** Success.
 
-Dengan demikian, pemeriksaan format Client, unit test Client, ESLint Server, dan unit/integration test Server berhasil pada commit tersebut.
+[Detail Run #41](https://github.com/MFakhriHadiHusain-dev/tif2001--Tim-9--splitbills-app/actions/runs/51024861052).
+
+Dengan demikian, pemeriksaan format Client, unit test Client, ESLint Server, serta unit/integration test Server berhasil pada commit PR #26 tersebut.
 
 ## Perlindungan branch main
-Repository memiliki ruleset aktif bernama `protect-main-1` yang menargetkan `refs/heads/main`. Ruleset tersebut mewajibkan pull request dan satu approval, tetapi pemeriksaan terbaru menunjukkan belum ada aturan required status checks di dalam ruleset.
-Koneksi GitHub yang tersedia tidak memberikan izin untuk mengubah ruleset/branch protection. Pemilik repository perlu mengedit ruleset tersebut melalui **Settings → Rules → Rulesets → protect-main-1**, lalu menambahkan aturan **Require status checks to pass** dan memilih:
-- `Client - lint and unit tests`
-- `Server - lint and unit/integration tests`
+Ruleset aktif `protect-main-1` menargetkan `refs/heads/main` dan memiliki aturan:
+- Pull request wajib sebelum merge.
+- Minimal satu approval.
+- Required status check `Client - lint and unit tests`.
+- Required status check `Server - lint and unit/integration tests`.
+- Penghapusan branch dan force push dibatasi.
 
-Setelah disimpan, verifikasi bahwa kedua pemeriksaan tercantum sebagai required checks pada ruleset `main`.
+Dengan konfigurasi tersebut, kedua pemeriksaan CI telah menjadi syarat sebelum perubahan dapat digabungkan ke `main`.
+
+## Status Pull Request #26
+PR #26 berjudul **T4: Automasi Unit Testing & GitHub Actions CI**, dari branch `feat/t4-ci-quality-gate` ke `main`. Saat pemeriksaan laporan ini disusun, PR masih berstatus **Open** dan belum di-merge. Kedua job CI pada head commit PR berstatus berhasil. PR masih memerlukan proses review/approval sesuai ruleset.
 
 ## Kesimpulan
-Implementasi CI untuk Client dan Server telah berhasil dijalankan pada commit yang tercantum di atas. Ruleset perlindungan `main` sudah aktif untuk mewajibkan pull request dan approval, tetapi required status checks masih perlu ditambahkan oleh pemilik/admin repository. Jangan menganggap quality gate sudah lengkap sebelum kedua check diwajibkan pada ruleset.
+Pemeriksaan otomatis Client dan Server berhasil dijalankan pada PR #26. Perlindungan branch `main` juga telah mewajibkan kedua status check, disertai pull request dan minimal satu approval. PR #26 tetap menunggu proses review sebelum dapat digabungkan.
