@@ -8,14 +8,15 @@ jest.mock('@supabase/supabase-js', () => ({
   createClient: jest.fn(),
 }));
 
-const { createClient } = require('@supabase/supabase-js');
-const storageService = require('../../src/modules/storage/storage.service');
-
 describe('storage.service', () => {
+  let storageService;
   let upload;
   let createSignedUrl;
+  let createClient;
 
   beforeEach(() => {
+    jest.resetModules();
+    ({ createClient } = require('@supabase/supabase-js'));
     upload = jest.fn().mockResolvedValue({ error: null });
     createSignedUrl = jest.fn().mockResolvedValue({
       data: { signedUrl: 'https://example.supabase.co/storage/signed/receipt' },
@@ -26,6 +27,7 @@ describe('storage.service', () => {
         from: jest.fn().mockReturnValue({ upload, createSignedUrl }),
       },
     });
+    storageService = require('../../src/modules/storage/storage.service');
   });
 
   afterEach(() => {
